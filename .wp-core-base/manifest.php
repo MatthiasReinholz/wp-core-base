@@ -357,8 +357,8 @@ return array (
       'source' => 'wordpress.org',
       'path' => 'wp-content/plugins/contact-form-7',
       'main_file' => 'wp-contact-form-7.php',
-      'version' => '6.2.4.1',
-      'checksum' => 'sha256:b1c1cdd493f848da614b5c0ae0a8121ca88e8f5e841aca2a5c28a023385d652c',
+      'version' => '6.2.6',
+      'checksum' => 'sha256:470ecab32120aadb62960c6eb1d8e71610ce747609baf064a66a2094389ab8d1',
       'archive_subdir' => '',
       'extra_labels' =>
       array (
