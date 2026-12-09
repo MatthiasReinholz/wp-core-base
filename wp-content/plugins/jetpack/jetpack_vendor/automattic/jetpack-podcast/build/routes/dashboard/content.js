@@ -6,36 +6,30 @@
 // translation files resolve. Never loaded at runtime: the generated PHP
 // loaders are pinned to the .min.js sibling.
 
-/* translators: accessibility text appended to link text */
-__( "(opens in a new tab)" );
-__( "Loading" );
-__( "More details follow the field." );
-__( "Select" );
-__( "Sections" );
-__( "Jetpack Logo", "jetpack-components" );
-__( "An Automattic Airline", "jetpack-components" );
-__( "Go back", "jetpack-components" );
-__( "Close", "jetpack-components" );
-__( "Products", "jetpack-components" );
-__( "Help", "jetpack-components" );
-__( "Jetpack", "jetpack-components" );
-/* translators: %s: an error message. */
-__( "There was an error testing Jetpack. Error: %s", "jetpack-components" );
-/* translators: %s: keyboard shortcut. */
-__( "Keyboard shortcut: %s" );
-/* translators: 1: Calendar type. 2: Current month and year. */
-__( "%1$s, %2$s" );
-__( "Date calendar" );
-__( "Date range calendar" );
-__( "Navigation bar" );
-/* translators: %s is the full date (e.g. "Monday, April 29, 2025") */
-__( "Today, %s" );
-__( "Next month" );
-__( "Previous month" );
-/* translators: %s is the full date (e.g. "Monday, April 29, 2025") */
-__( "Today, %s, selected" );
-/* translators: %s is the full date (e.g. "Monday, April 29, 2025") */
-__( "%s, selected" );
+__( "Loading", "jetpack-podcast" );
+__( "Keyboard shortcut: %s", "jetpack-podcast" );
+__( "(opens in a new tab)", "jetpack-podcast" );
+__( "%1$s, %2$s", "jetpack-podcast" );
+__( "Date calendar", "jetpack-podcast" );
+__( "Date range calendar", "jetpack-podcast" );
+__( "Navigation bar", "jetpack-podcast" );
+__( "Today, %s", "jetpack-podcast" );
+__( "Next month", "jetpack-podcast" );
+__( "Previous month", "jetpack-podcast" );
+__( "Today, %s, selected", "jetpack-podcast" );
+__( "%s, selected", "jetpack-podcast" );
+__( "Required", "jetpack-podcast" );
+__( "Optional", "jetpack-podcast" );
+__( "More details follow the field.", "jetpack-podcast" );
+__( "Select", "jetpack-podcast" );
+__( "Sections", "jetpack-podcast" );
+__( "An Automattic Airline", "jetpack-podcast" );
+__( "Jetpack Logo", "jetpack-podcast" );
+__( "Features", "jetpack-podcast" );
+__( "Help", "jetpack-podcast" );
+__( "Jetpack", "jetpack-podcast" );
+__( "There was an error testing Jetpack. Error: %s", "jetpack-podcast" );
+__( "Something went wrong loading the Podcast dashboard.", "jetpack-podcast" );
 __( "Saving…", "jetpack-podcast" );
 __( "Settings saved.", "jetpack-podcast" );
 __( "Could not save your podcast settings. Please try again.", "jetpack-podcast" );
@@ -84,7 +78,6 @@ __( "Free", "jetpack-podcast" );
 __( "Publish your podcast alongside your blog and newsletter.", "jetpack-podcast" );
 __( "Start your podcast", "jetpack-podcast" );
 __( "Popular", "jetpack-podcast" );
-/* translators: %s is the plan name, e.g. "Growth" or "Premium". */
 __( "Start your %s podcast", "jetpack-podcast" );
 __( "How it works", "jetpack-podcast" );
 __( "Could not create the category. Please try again.", "jetpack-podcast" );
@@ -107,6 +100,7 @@ __( "Cover image", "jetpack-podcast" );
 __( "Podcast cover", "jetpack-podcast" );
 __( "Select a podcast cover image", "jetpack-podcast" );
 __( "Remove", "jetpack-podcast" );
+__( "The media library could not be loaded. Try again.", "jetpack-podcast" );
 _x( "Arts", "podcasting category", "jetpack-podcast" );
 _x( "Books", "podcasting category", "jetpack-podcast" );
 _x( "Design", "podcasting category", "jetpack-podcast" );
@@ -219,6 +213,8 @@ _x( "Film Reviews", "podcasting category", "jetpack-podcast" );
 _x( "TV Reviews", "podcasting category", "jetpack-podcast" );
 __( "No", "jetpack-podcast" );
 __( "Yes", "jetpack-podcast" );
+__( "Episodic", "jetpack-podcast" );
+__( "Serial", "jetpack-podcast" );
 __( "Finish setting up your podcast", "jetpack-podcast" );
 __( "Posts in this category are treated as podcast episodes. Add an audio or video block to each one so listeners have something to play.", "jetpack-podcast" );
 __( "Show details", "jetpack-podcast" );
@@ -233,6 +229,8 @@ __( "Podcast topics", "jetpack-podcast" );
 __( "Choose how your podcast should be categorized within Apple Podcasts and other podcasting services. Pick up to three.", "jetpack-podcast" );
 __( "These topics have subtopics. Picking one helps Apple Podcasts and other directories place your show accurately:", "jetpack-podcast" );
 __( "Explicit content", "jetpack-podcast" );
+__( "Show type", "jetpack-podcast" );
+__( "Episodic shows play in any order. Serial shows are meant to be heard oldest to newest, and Apple Podcasts orders them that way.", "jetpack-podcast" );
 __( "Owner email address", "jetpack-podcast" );
 __( "Included in your feed so podcast directories can verify ownership. Most require it for submission.", "jetpack-podcast" );
 __( "Episodes in feed", "jetpack-podcast" );
@@ -242,210 +240,150 @@ __( "Stops publishing your podcast feed. Your show details stay saved, so you ca
 __( "Stop publishing", "jetpack-podcast" );
 __( "Stop publishing your podcast?", "jetpack-podcast" );
 __( "Your podcast feed will stop being generated. Existing episodes stay in the assigned category and you can start publishing again at any time.", "jetpack-podcast" );
-__( "Required" );
-__( "Optional" );
-__( "Sort ascending" );
-__( "Sort descending" );
-__( "(no title)" );
-__( "Actions" );
-/* translators: %d: number of items. */
-_n( "%d Item selected", "%d Items selected", 1 );
-/* translators: %d: number of items. */
-_n( "%d Item", "%d Items", 1 );
-/* translators: %1$d: number of items. %2$d: total number of items. */
-_n( "%1$d of %2$d Item", "%1$d of %2$d Items", 1 );
-__( "Deselect all" );
-__( "Select all" );
-__( "Cancel" );
-__( "Add filter" );
-__( "Move left" );
-__( "Move right" );
-__( "Insert left" );
-__( "Insert right" );
-__( "Hide column" );
-__( "Properties" );
-/* translators: 1: The label of the field e.g. "Date". 2: The value of the field, e.g.: "May 2022". */
-__( "%1$s: %2$s" );
-/* translators: %d: The row number in the grid */
-__( "Row %d" );
-__( "Navigate to item" );
-/* translators: %s: The label of the field e.g. "Status". */
-__( "%s: <groupName />" );
-/* translators: 1: current page number. 2: total number of pages. */
-__( "Page %1$d of %2$d" );
-/* translators: 1: Current page number, 2: Total number of pages. */
-_x( "<div>Page</div>%1$s<div>of %2$d</div>", "paging" );
-__( "Current page" );
-__( "Previous page" );
-__( "Next page" );
-__( "Density" );
-_x( "Comfortable", "Density option for DataView layout" );
-_x( "Balanced", "Density option for DataView layout" );
-_x( "Compact", "Density option for DataView layout" );
-__( "Original aspect ratio" );
-__( "Preview size" );
-__( "Table" );
-__( "Grid" );
-__( "List" );
-__( "Activity" );
-/* translators: List of items for a filter. 1: Filter name. e.g.: "List of: Author". */
-__( "List of: %1$s" );
-__( "Search items" );
-__( "Search" );
-__( "No results found" );
-__( "No elements found" );
-/* translators: DataViews operator name */
-__( "Is none of" );
-/* translators: 1: Filter name (e.g. "Author"). 2: Filter value (e.g. "Admin"): "Author is none of: Admin, Editor". */
-__( "<Name>%1$s is none of: </Name><Value>%2$s</Value>" );
-/* translators: DataViews operator name */
-__( "Includes" );
-/* translators: 1: Filter name (e.g. "Author"). 2: Filter value (e.g. "Admin"): "Author is any: Admin, Editor". */
-__( "<Name>%1$s includes: </Name><Value>%2$s</Value>" );
-/* translators: DataViews operator name */
-__( "Includes all" );
-/* translators: 1: Filter name (e.g. "Author"). 2: Filter value (e.g. "Admin"): "Author includes all: Admin, Editor". */
-__( "<Name>%1$s includes all: </Name><Value>%2$s</Value>" );
-/* translators: DataViews operator name */
-__( "Between (inc)" );
-/* translators: 1: Filter name (e.g. "Item count"). 2: Filter value min. 3: Filter value max. e.g.: "Item count between (inc): 10 and 180". */
-__( "<Name>%1$s between (inc): </Name><Value>%2$s and %3$s</Value>" );
-/* translators: DataViews operator name */
-__( "In the past" );
-/* translators: 1: Filter name (e.g. "Date"). 2: Filter value (e.g. "7 days"): "Date is in the past: 7 days". */
-__( "<Name>%1$s is in the past: </Name><Value>%2$s</Value>" );
-/* translators: DataViews operator name */
-__( "Over" );
-/* translators: 1: Filter name (e.g. "Date"). 2: Filter value (e.g. "7 days"): "Date is over: 7 days". */
-__( "<Name>%1$s is over: </Name><Value>%2$s</Value>" );
-/* translators: DataViews operator name */
-__( "Is" );
-/* translators: 1: Filter name (e.g. "Author"). 2: Filter value (e.g. "Admin"): "Author is: Admin". */
-__( "<Name>%1$s is: </Name><Value>%2$s</Value>" );
-/* translators: DataViews operator name */
-__( "Is not" );
-/* translators: 1: Filter name (e.g. "Author"). 2: Filter value (e.g. "Admin"): "Author is not: Admin". */
-__( "<Name>%1$s is not: </Name><Value>%2$s</Value>" );
-/* translators: DataViews operator name */
-__( "Less than" );
-/* translators: 1: Filter name (e.g. "Count"). 2: Filter value (e.g. "10"): "Count is less than: 10". */
-__( "<Name>%1$s is less than: </Name><Value>%2$s</Value>" );
-/* translators: DataViews operator name */
-__( "Greater than" );
-/* translators: 1: Filter name (e.g. "Count"). 2: Filter value (e.g. "10"): "Count is greater than: 10". */
-__( "<Name>%1$s is greater than: </Name><Value>%2$s</Value>" );
-/* translators: DataViews operator name */
-__( "Less than or equal" );
-/* translators: 1: Filter name (e.g. "Count"). 2: Filter value (e.g. "10"): "Count is less than or equal to: 10". */
-__( "<Name>%1$s is less than or equal to: </Name><Value>%2$s</Value>" );
-/* translators: DataViews operator name */
-__( "Greater than or equal" );
-/* translators: 1: Filter name (e.g. "Count"). 2: Filter value (e.g. "10"): "Count is greater than or equal to: 10". */
-__( "<Name>%1$s is greater than or equal to: </Name><Value>%2$s</Value>" );
-/* translators: DataViews operator name */
-__( "Before" );
-/* translators: 1: Filter name (e.g. "Date"). 2: Filter value (e.g. "2024-01-01"): "Date is before: 2024-01-01". */
-__( "<Name>%1$s is before: </Name><Value>%2$s</Value>" );
-/* translators: DataViews operator name */
-__( "After" );
-/* translators: 1: Filter name (e.g. "Date"). 2: Filter value (e.g. "2024-01-01"): "Date is after: 2024-01-01". */
-__( "<Name>%1$s is after: </Name><Value>%2$s</Value>" );
-/* translators: DataViews operator name */
-__( "Before (inc)" );
-/* translators: 1: Filter name (e.g. "Date"). 2: Filter value (e.g. "2024-01-01"): "Date is on or before: 2024-01-01". */
-__( "<Name>%1$s is on or before: </Name><Value>%2$s</Value>" );
-/* translators: DataViews operator name */
-__( "After (inc)" );
-/* translators: 1: Filter name (e.g. "Date"). 2: Filter value (e.g. "2024-01-01"): "Date is on or after: 2024-01-01". */
-__( "<Name>%1$s is on or after: </Name><Value>%2$s</Value>" );
-/* translators: DataViews operator name */
-__( "Contains" );
-/* translators: 1: Filter name (e.g. "Title"). 2: Filter value (e.g. "Hello"): "Title contains: Hello". */
-__( "<Name>%1$s contains: </Name><Value>%2$s</Value>" );
-/* translators: DataViews operator name */
-__( "Doesn't contain" );
-/* translators: 1: Filter name (e.g. "Title"). 2: Filter value (e.g. "Hello"): "Title doesn't contain: Hello". */
-__( "<Name>%1$s doesn't contain: </Name><Value>%2$s</Value>" );
-/* translators: DataViews operator name */
-__( "Starts with" );
-/* translators: 1: Filter name (e.g. "Title"). 2: Filter value (e.g. "Hello"): "Title starts with: Hello". */
-__( "<Name>%1$s starts with: </Name><Value>%2$s</Value>" );
-/* translators: DataViews operator name */
-__( "On" );
-/* translators: DataViews operator name */
-__( "Not on" );
-__( "Conditions" );
-__( "Reset" );
-__( "Remove" );
-/* translators: 1: Filter name. */
-__( "Filter by: %1$s" );
-/* translators: 1: Filter name e.g.: "Unknown status for Author". */
-__( "Unknown status for %1$s" );
-_x( "Filter", "verb" );
-__( "No results" );
-__( "Layout" );
-__( "Sort by" );
-__( "Order" );
-__( "Items per page" );
-__( "Reset view" );
-_x( "View options", "View is used as a noun" );
-__( "Appearance" );
-__( "Unit" );
-__( "Days" );
-__( "Weeks" );
-__( "Months" );
-__( "Years" );
-__( "Days ago" );
-__( "Weeks ago" );
-__( "Months ago" );
-__( "Years ago" );
-__( "Coordinated Universal Time" );
-/* translators: %s: timezone detail, e.g. "(CEST) Europe/Madrid" or "UTC+3". */
-__( "Timezone: %s" );
-__( "Date time" );
-__( "Custom" );
-__( "Date" );
-__( "From" );
-__( "To" );
-__( "Today" );
-__( "Yesterday" );
-__( "Past week" );
-__( "Past month" );
-__( "Last 7 days" );
-__( "Last 30 days" );
-__( "Month to date" );
-__( "Last year" );
-__( "Year to date" );
-__( "The max. value must be greater than the min. value." );
-__( "Min." );
-__( "Max." );
-__( "The end time must be later than the start time." );
-__( "Open color picker" );
-__( "Hide password" );
-__( "Show password" );
-__( "Value must be a valid email address." );
-__( "Value must be an integer." );
-__( "Value must be a number." );
-__( "True" );
-__( "False" );
-__( "Value must be true, false, or undefined" );
-__( "Value must be an array." );
-__( "Every value must be a string." );
-__( "Value must be a valid color." );
-/* translators: %s is the plan name, e.g. "Growth" or "Premium". */
+__( "Sort ascending", "jetpack-podcast" );
+__( "Sort descending", "jetpack-podcast" );
+__( "(no title)", "jetpack-podcast" );
+_x( "%s…", "menu item requiring further input", "jetpack-podcast" );
+__( "Actions", "jetpack-podcast" );
+_n( "%s item selected", "%s items selected", 1, "jetpack-podcast" );
+_n( "%s item", "%s items", 1, "jetpack-podcast" );
+_n( "%1$s of %2$s item", "%1$s of %2$s items", 1, "jetpack-podcast" );
+__( "Deselect all", "jetpack-podcast" );
+__( "Select all", "jetpack-podcast" );
+__( "Add filter", "jetpack-podcast" );
+__( "Move left", "jetpack-podcast" );
+__( "Move right", "jetpack-podcast" );
+__( "Insert left", "jetpack-podcast" );
+__( "Insert right", "jetpack-podcast" );
+__( "Hide column", "jetpack-podcast" );
+__( "Properties", "jetpack-podcast" );
+__( "%1$s: %2$s", "jetpack-podcast" );
+__( "Row %d", "jetpack-podcast" );
+__( "Navigate to item", "jetpack-podcast" );
+__( "%s: <groupName />", "jetpack-podcast" );
+__( "Current page", "jetpack-podcast" );
+__( "Page %1$d of %2$d", "jetpack-podcast" );
+_x( "<div>Page</div>%1$s<div>of %2$d</div>", "paging", "jetpack-podcast" );
+__( "Previous page", "jetpack-podcast" );
+__( "Next page", "jetpack-podcast" );
+__( "Density", "jetpack-podcast" );
+_x( "Comfortable", "Density option for DataView layout", "jetpack-podcast" );
+_x( "Balanced", "Density option for DataView layout", "jetpack-podcast" );
+_x( "Compact", "Density option for DataView layout", "jetpack-podcast" );
+__( "Original aspect ratio", "jetpack-podcast" );
+__( "Preview size", "jetpack-podcast" );
+__( "Table", "jetpack-podcast" );
+__( "Grid", "jetpack-podcast" );
+__( "List", "jetpack-podcast" );
+__( "Activity", "jetpack-podcast" );
+__( "List of: %1$s", "jetpack-podcast" );
+__( "Search items", "jetpack-podcast" );
+__( "Search", "jetpack-podcast" );
+__( "No results found", "jetpack-podcast" );
+__( "No elements found", "jetpack-podcast" );
+__( "Is none of", "jetpack-podcast" );
+__( "<Name>%1$s is none of: </Name><Value>%2$s</Value>", "jetpack-podcast" );
+__( "Includes", "jetpack-podcast" );
+__( "<Name>%1$s includes: </Name><Value>%2$s</Value>", "jetpack-podcast" );
+__( "Includes all", "jetpack-podcast" );
+__( "<Name>%1$s includes all: </Name><Value>%2$s</Value>", "jetpack-podcast" );
+__( "Between (inc)", "jetpack-podcast" );
+__( "<Name>%1$s between (inc): </Name><Value>%2$s and %3$s</Value>", "jetpack-podcast" );
+__( "In the past", "jetpack-podcast" );
+__( "<Name>%1$s is in the past: </Name><Value>%2$s</Value>", "jetpack-podcast" );
+__( "Over", "jetpack-podcast" );
+__( "<Name>%1$s is over: </Name><Value>%2$s</Value>", "jetpack-podcast" );
+__( "Is", "jetpack-podcast" );
+__( "<Name>%1$s is: </Name><Value>%2$s</Value>", "jetpack-podcast" );
+__( "Is not", "jetpack-podcast" );
+__( "<Name>%1$s is not: </Name><Value>%2$s</Value>", "jetpack-podcast" );
+__( "Less than", "jetpack-podcast" );
+__( "<Name>%1$s is less than: </Name><Value>%2$s</Value>", "jetpack-podcast" );
+__( "Greater than", "jetpack-podcast" );
+__( "<Name>%1$s is greater than: </Name><Value>%2$s</Value>", "jetpack-podcast" );
+__( "Less than or equal", "jetpack-podcast" );
+__( "<Name>%1$s is less than or equal to: </Name><Value>%2$s</Value>", "jetpack-podcast" );
+__( "Greater than or equal", "jetpack-podcast" );
+__( "<Name>%1$s is greater than or equal to: </Name><Value>%2$s</Value>", "jetpack-podcast" );
+__( "Before", "jetpack-podcast" );
+__( "<Name>%1$s is before: </Name><Value>%2$s</Value>", "jetpack-podcast" );
+__( "After", "jetpack-podcast" );
+__( "<Name>%1$s is after: </Name><Value>%2$s</Value>", "jetpack-podcast" );
+__( "Before (inc)", "jetpack-podcast" );
+__( "<Name>%1$s is on or before: </Name><Value>%2$s</Value>", "jetpack-podcast" );
+__( "After (inc)", "jetpack-podcast" );
+__( "<Name>%1$s is on or after: </Name><Value>%2$s</Value>", "jetpack-podcast" );
+__( "Contains", "jetpack-podcast" );
+__( "<Name>%1$s contains: </Name><Value>%2$s</Value>", "jetpack-podcast" );
+__( "Doesn't contain", "jetpack-podcast" );
+__( "<Name>%1$s doesn't contain: </Name><Value>%2$s</Value>", "jetpack-podcast" );
+__( "Starts with", "jetpack-podcast" );
+__( "<Name>%1$s starts with: </Name><Value>%2$s</Value>", "jetpack-podcast" );
+__( "On", "jetpack-podcast" );
+__( "Not on", "jetpack-podcast" );
+__( "Conditions", "jetpack-podcast" );
+__( "Reset", "jetpack-podcast" );
+__( "Filter by: %1$s", "jetpack-podcast" );
+__( "Unknown status for %1$s", "jetpack-podcast" );
+_x( "Filter", "verb", "jetpack-podcast" );
+__( "No results", "jetpack-podcast" );
+__( "Layout", "jetpack-podcast" );
+__( "Sort by", "jetpack-podcast" );
+__( "Order", "jetpack-podcast" );
+__( "Items per page", "jetpack-podcast" );
+__( "Reset view", "jetpack-podcast" );
+_x( "View options", "View is used as a noun", "jetpack-podcast" );
+__( "Appearance", "jetpack-podcast" );
+__( "Unit", "jetpack-podcast" );
+__( "Days", "jetpack-podcast" );
+__( "Weeks", "jetpack-podcast" );
+__( "Months", "jetpack-podcast" );
+__( "Years", "jetpack-podcast" );
+__( "Days ago", "jetpack-podcast" );
+__( "Weeks ago", "jetpack-podcast" );
+__( "Months ago", "jetpack-podcast" );
+__( "Years ago", "jetpack-podcast" );
+__( "Coordinated Universal Time", "jetpack-podcast" );
+__( "Timezone: %s", "jetpack-podcast" );
+__( "Date time", "jetpack-podcast" );
+__( "Custom", "jetpack-podcast" );
+__( "Date", "jetpack-podcast" );
+__( "From", "jetpack-podcast" );
+__( "To", "jetpack-podcast" );
+__( "Today", "jetpack-podcast" );
+__( "Yesterday", "jetpack-podcast" );
+__( "Past week", "jetpack-podcast" );
+__( "Past month", "jetpack-podcast" );
+__( "Last 7 days", "jetpack-podcast" );
+__( "Last 30 days", "jetpack-podcast" );
+__( "Month to date", "jetpack-podcast" );
+__( "Last year", "jetpack-podcast" );
+__( "Year to date", "jetpack-podcast" );
+__( "The max. value must be greater than the min. value.", "jetpack-podcast" );
+__( "Min.", "jetpack-podcast" );
+__( "Max.", "jetpack-podcast" );
+__( "The end time must be later than the start time.", "jetpack-podcast" );
+__( "Open color picker", "jetpack-podcast" );
+__( "Hide password", "jetpack-podcast" );
+__( "Show password", "jetpack-podcast" );
+__( "Value must be a valid email address.", "jetpack-podcast" );
+__( "Value must be an integer.", "jetpack-podcast" );
+__( "Value must be a number.", "jetpack-podcast" );
+__( "True", "jetpack-podcast" );
+__( "False", "jetpack-podcast" );
+__( "Value must be true, false, or undefined", "jetpack-podcast" );
+__( "Value must be an array.", "jetpack-podcast" );
+__( "Every value must be a string.", "jetpack-podcast" );
+__( "Value must be a valid color.", "jetpack-podcast" );
 __( "Episode dashboard included with %s", "jetpack-podcast" );
-/* translators: %s is the plan name, e.g. "Growth" or "Premium". */
 __( "Episode stats included with %s", "jetpack-podcast" );
-/* translators: %s is the plan name, e.g. "Growth" or "Premium". */
 __( "Upgrade to %s to manage your podcast catalog from a unified dashboard.", "jetpack-podcast" );
-/* translators: %s is the plan name, e.g. "Growth" or "Premium". */
 __( "Upgrade to %s to see downloads by episode, app, and country.", "jetpack-podcast" );
-/* translators: %s is the plan name, e.g. "Growth" or "Premium". */
+__( "This feature requires a paid plan.", "jetpack-podcast" );
 __( "Upgrade to %s", "jetpack-podcast" );
 __( "No podcast episodes yet.", "jetpack-podcast" );
 __( "Publish a podcast post in your chosen category to see it here.", "jetpack-podcast" );
 __( "Create episode", "jetpack-podcast" );
-/* translators: %s: episode title */
 __( "View stats for %s", "jetpack-podcast" );
 __( "(Untitled)", "jetpack-podcast" );
 __( "Published", "jetpack-podcast" );
@@ -453,10 +391,9 @@ __( "Scheduled", "jetpack-podcast" );
 __( "Draft", "jetpack-podcast" );
 __( "Pending review", "jetpack-podcast" );
 __( "Private", "jetpack-podcast" );
-__( "Featured image", "jetpack-podcast" );
+__( "Cover art", "jetpack-podcast" );
 __( "Duration", "jetpack-podcast" );
 __( "Plays", "jetpack-podcast" );
-__( "Date", "jetpack-podcast" );
 __( "Status", "jetpack-podcast" );
 __( "Edit", "jetpack-podcast" );
 __( "View", "jetpack-podcast" );
@@ -467,61 +404,45 @@ __( "Submitted", "jetpack-podcast" );
 __( "Set up", "jetpack-podcast" );
 __( "View show", "jetpack-podcast" );
 __( "Status:", "jetpack-podcast" );
-/* translators: %s: directory name (Pocket Casts, Apple Podcasts, etc.). Must start with the button's visible "View show" label so voice control can match it. */
 __( "View show on %s (opens in a new tab)", "jetpack-podcast" );
-/* translators: 1: directory name (Apple Podcasts, Spotify, etc.). 2: reason the Set up button is disabled. */
 __( "Set up %1$s. %2$s", "jetpack-podcast" );
 __( "We couldn’t reach Pocket Casts right now. Please try again.", "jetpack-podcast" );
 __( "Submit", "jetpack-podcast" );
 __( "Connect this site to WordPress.com first", "jetpack-podcast" );
 __( "Your podcast was sent to Pocket Casts.", "jetpack-podcast" );
-/* translators: 1: directory name (Pocket Casts). 2: reason the Submit button is disabled. */
 __( "Submit to %1$s. %2$s", "jetpack-podcast" );
 __( "Connect this site to WordPress.com to submit your podcast to Pocket Casts.", "jetpack-podcast" );
 __( "Connect Jetpack", "jetpack-podcast" );
 __( "Pocket Casts could not accept this feed.", "jetpack-podcast" );
-/* translators: %s: podcast directory name (e.g. "Apple Podcasts"). */
 __( "Your %s URL is too long.", "jetpack-podcast" );
-/* translators: %s: podcast directory name (e.g. "Apple Podcasts"). */
 __( "Enter a valid %s URL.", "jetpack-podcast" );
-/* translators: %s: podcast directory name. */
 __( "We couldn’t save your %s URL. Please try again.", "jetpack-podcast" );
 __( "Copied!", "jetpack-podcast" );
 __( "Copy link", "jetpack-podcast" );
-/* translators: %s: podcast directory name (e.g. "Apple Podcasts"). */
 __( "Submit to %s", "jetpack-podcast" );
 __( "Step 1: Copy your RSS feed URL", "jetpack-podcast" );
-/* translators: %s: podcast directory name. */
 __( "Click the button below to copy your RSS feed URL. %s will require this URL to list your podcast.", "jetpack-podcast" );
 __( "Set your post category in the Settings tab to generate your RSS feed URL.", "jetpack-podcast" );
-/* translators: %s: podcast directory name. */
 __( "Step 2: Submit your podcast to %s", "jetpack-podcast" );
-/* translators: %s: podcast directory name. */
 __( "Click the button below to visit %s and complete their sign up flow.", "jetpack-podcast" );
 __( "Learn more", "jetpack-podcast" );
-/* translators: %s: podcast directory name. */
 __( "Visit %s (opens in a new tab)", "jetpack-podcast" );
-/* translators: %s: podcast directory name. */
 __( "Visit %s", "jetpack-podcast" );
-/* translators: %s: podcast directory name. */
 __( "Step 3: Enter your %s URL", "jetpack-podcast" );
-/* translators: %s: podcast directory name. */
 __( "Paste your new %s URL into the field below and we’ll use it for your sharing buttons.", "jetpack-podcast" );
 __( "Saved:", "jetpack-podcast" );
-/* translators: %s: podcast directory name. */
 __( "Replace %s URL", "jetpack-podcast" );
 __( "Replace", "jetpack-podcast" );
-/* translators: %s: podcast directory name. */
 __( "%s URL", "jetpack-podcast" );
 __( "Save", "jetpack-podcast" );
 __( "Checking your podcast setup…", "jetpack-podcast" );
 __( "Set a post category in Settings first", "jetpack-podcast" );
 __( "Add a podcast title in Settings first", "jetpack-podcast" );
 __( "Podcast RSS feed URL", "jetpack-podcast" );
-/* translators: %d: number of remaining setup steps before podcast directory submission is unlocked. */
 _n( "%d step left before you can submit", "%d steps left before you can submit", 1, "jetpack-podcast" );
-/* translators: %d: number of unfinished podcast setup steps. */
 _n( "%d step left to finish your podcast setup", "%d steps left to finish your podcast setup", 1, "jetpack-podcast" );
+__( "Your site is unlaunched, private, or hidden from search engines. Check your site visibility before submitting your feed to podcast directories.", "jetpack-podcast" );
+__( "Edit site visibility", "jetpack-podcast" );
 __( "Edit settings", "jetpack-podcast" );
 __( "Submit your podcast to the most popular podcast apps so people can find and follow it.", "jetpack-podcast" );
 __( "Automatic submission", "jetpack-podcast" );
@@ -529,69 +450,68 @@ __( "We submit your feed for you. It usually goes live within a few minutes.", "
 __( "Manual submission", "jetpack-podcast" );
 __( "Copy this URL, then submit it to each directory below yourself.", "jetpack-podcast" );
 __( "Set your post category to generate the feed URL you can submit to directories.", "jetpack-podcast" );
-__( "Last 7 days", "jetpack-podcast" );
-__( "Last 30 days", "jetpack-podcast" );
 __( "Last 90 days", "jetpack-podcast" );
 __( "Last 12 months", "jetpack-podcast" );
 __( "All time", "jetpack-podcast" );
-/* translators: %1$s: start date, %2$s: end date */
 __( "%1$s to %2$s", "jetpack-podcast" );
-__( "Today", "jetpack-podcast" );
-__( "Yesterday", "jetpack-podcast" );
-__( "Month to date", "jetpack-podcast" );
-__( "Year to date", "jetpack-podcast" );
 __( "Select a date range", "jetpack-podcast" );
 __( "Date range presets", "jetpack-podcast" );
-__( "Comparison period", "jetpack-charts" );
-__( "Reset zoom", "jetpack-charts" );
-__( "Current period", "jetpack-charts" );
-__( "Previous period", "jetpack-charts" );
-_x( "%1$s, %2$s", "legend item label and value", "jetpack-charts" );
-_x( "%s: visible. Toggle visibility.", "visible interactive legend item", "jetpack-charts" );
-_x( "%s: hidden. Toggle visibility.", "hidden interactive legend item", "jetpack-charts" );
-_x( "%s: hidden", "hidden non-interactive legend item", "jetpack-charts" );
-__( "No data", "jetpack-charts" );
-_x( "All segments are hidden. Click legend items to show data.", "chart empty state: interactive segments", "jetpack-charts" );
-_x( "All segments are hidden.", "chart empty state: segments", "jetpack-charts" );
-_x( "All series are hidden. Click legend items to show data.", "chart empty state: interactive series", "jetpack-charts" );
-_x( "All series are hidden.", "chart empty state: series", "jetpack-charts" );
-__( "View details", "jetpack-charts" );
-__( "Close", "jetpack-charts" );
-__( "No data available", "jetpack-charts" );
-__( "Invalid data", "jetpack-charts" );
-__( "Line chart", "jetpack-charts" );
-__( "Area chart", "jetpack-charts" );
-__( "Week of %s", "jetpack-charts" );
-__( "%1$s: %2$s", "jetpack-charts" );
-__( "Bar chart", "jetpack-charts" );
-__( "Loading map", "jetpack-charts" );
-__( "Less", "jetpack-charts" );
-__( "More", "jetpack-charts" );
-__( "Heatmap chart", "jetpack-charts" );
-__( "Loading…", "jetpack-charts" );
-__( "Not enough space to display data", "jetpack-charts" );
-__( "Percentage change unavailable", "jetpack-charts" );
-__( "No comparison data", "jetpack-charts" );
+__( "Comparison period", "jetpack-podcast" );
+__( "Reset zoom", "jetpack-podcast" );
+__( "Current period", "jetpack-podcast" );
+__( "Previous period", "jetpack-podcast" );
+_x( "%1$s, %2$s", "legend item label and value", "jetpack-podcast" );
+_x( "%s: visible. Toggle visibility.", "visible interactive legend item", "jetpack-podcast" );
+_x( "%s: hidden. Toggle visibility.", "hidden interactive legend item", "jetpack-podcast" );
+_x( "%s: hidden", "hidden non-interactive legend item", "jetpack-podcast" );
+__( "No data", "jetpack-podcast" );
+_x( "All segments are hidden. Click legend items to show data.", "chart empty state: interactive segments", "jetpack-podcast" );
+_x( "All segments are hidden.", "chart empty state: segments", "jetpack-podcast" );
+_x( "All series are hidden. Click legend items to show data.", "chart empty state: interactive series", "jetpack-podcast" );
+_x( "All series are hidden.", "chart empty state: series", "jetpack-podcast" );
+__( "View details", "jetpack-podcast" );
+__( "Close", "jetpack-podcast" );
+__( "No data available", "jetpack-podcast" );
+__( "Invalid data", "jetpack-podcast" );
+__( "Line chart", "jetpack-podcast" );
+__( "Area chart", "jetpack-podcast" );
+__( "Week of %s", "jetpack-podcast" );
+__( "Total", "jetpack-podcast" );
+__( "Bar chart", "jetpack-podcast" );
+__( "Bar list chart", "jetpack-podcast" );
+__( "Conversion rate", "jetpack-podcast" );
+__( "Conversion funnel chart", "jetpack-podcast" );
+__( "Funnel steps", "jetpack-podcast" );
+__( "Loading map", "jetpack-podcast" );
+__( "Geo chart", "jetpack-podcast" );
+__( "Less", "jetpack-podcast" );
+__( "More", "jetpack-podcast" );
+__( "%s (incomplete)", "jetpack-podcast" );
+__( "Heatmap chart", "jetpack-podcast" );
+__( "Percentage change unavailable", "jetpack-podcast" );
+__( "No comparison data", "jetpack-podcast" );
+__( "Loading…", "jetpack-podcast" );
+__( "Not enough space to display data", "jetpack-podcast" );
+__( "Leaderboard chart", "jetpack-podcast" );
+__( "Pie chart", "jetpack-podcast" );
+__( "Semi-circle chart", "jetpack-podcast" );
 __( "By app", "jetpack-podcast" );
 __( "No app data in this period.", "jetpack-podcast" );
-/* translators: 1: localized download count, 2: localized percentage. */
 __( "%1$s · %2$s", "jetpack-podcast" );
 __( "Downloads", "jetpack-podcast" );
-/* translators: %d is the number of days. */
 _n( "Daily downloads, last %d day", "Daily downloads, last %d days", 1, "jetpack-podcast" );
-/* translators: 1: number of days, 2: total downloads in the period. */
 _n( "Daily downloads bar chart, %1$d day, %2$s total downloads.", "Daily downloads bar chart, %1$d days, %2$s total downloads.", 1, "jetpack-podcast" );
 __( "No daily download data in this period.", "jetpack-podcast" );
 __( "By location", "jetpack-podcast" );
 __( "No country data in this period.", "jetpack-podcast" );
 __( "Unknown", "jetpack-podcast" );
 __( "Country", "jetpack-podcast" );
+__( "Downloads by location", "jetpack-podcast" );
 __( "Top countries", "jetpack-podcast" );
 __( "Total downloads", "jetpack-podcast" );
 __( "Top app", "jetpack-podcast" );
 __( "Top country", "jetpack-podcast" );
 __( "Top day", "jetpack-podcast" );
-/* translators: %s is the localized download count. */
 _n( "%s download", "%s downloads", 1, "jetpack-podcast" );
 __( "Back to stats", "jetpack-podcast" );
 __( "There was a problem loading episode stats. Please try again.", "jetpack-podcast" );
@@ -607,7 +527,6 @@ __( "Connect Jetpack to see your podcast stats", "jetpack-podcast" );
 __( "Your podcast feed already works. Connect this site to WordPress.com to track downloads by episode, app, and country.", "jetpack-podcast" );
 __( "Connect Jetpack to manage your episodes", "jetpack-podcast" );
 __( "Your podcast feed already works. Connect this site to WordPress.com to manage your catalog and plays from one dashboard.", "jetpack-podcast" );
-__( "Something went wrong loading the Podcast dashboard.", "jetpack-podcast" );
 __( "Publish a podcast and reach your fans, anywhere they listen.", "jetpack-podcast" );
 __( "Stats", "jetpack-podcast" );
 __( "Episodes", "jetpack-podcast" );

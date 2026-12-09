@@ -1,1 +1,8 @@
-<?php return array('dependencies' => array('@wordpress/interactivity', 'jetpack-search/store'), 'version' => '3f48445507eb15ee2f0f', 'type' => 'module');
+<?php return array(
+	'dependencies' => array(
+		'@wordpress/interactivity',
+		'jetpack-search/store'
+	),
+	'version' => 'bac84bc03f0214553705',
+	'type' => 'module'
+);
