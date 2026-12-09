@@ -304,8 +304,8 @@ return array (
       'source' => 'wordpress.org',
       'path' => 'wp-content/plugins/jetpack',
       'main_file' => 'jetpack.php',
-      'version' => '16.3.1',
-      'checksum' => 'sha256:5de8f45870153a5910d63adb3a9591d5b5b7914d827c572d93283308d88c7fe3',
+      'version' => '16.5',
+      'checksum' => 'sha256:9b033320b9bb2a67a2c28af20507fa2d6a8cc1efe0534e340b115dd89a9786f8',
       'archive_subdir' => '',
       'extra_labels' =>
       array (

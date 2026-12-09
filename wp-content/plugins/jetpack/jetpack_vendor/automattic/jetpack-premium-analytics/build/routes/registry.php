@@ -12,7 +12,7 @@ return array(
 		'path'        => '/author/$authorId',
 		'page'        => 'jetpack-premium-analytics',
 		'has_route'   => true,
-		'has_content' => true,
+		'has_content' => false,
 	),
 	array(
 		'name'        => 'connect',
@@ -33,7 +33,7 @@ return array(
 		'path'        => '/post/$postId',
 		'page'        => 'jetpack-premium-analytics',
 		'has_route'   => true,
-		'has_content' => true,
+		'has_content' => false,
 	),
 	array(
 		'name'        => 'reports',
@@ -43,10 +43,31 @@ return array(
 		'has_content' => true,
 	),
 	array(
+		'name'        => 'settings',
+		'path'        => '/settings',
+		'page'        => 'jetpack-premium-analytics',
+		'has_route'   => true,
+		'has_content' => true,
+	),
+	array(
+		'name'        => 'single-report',
+		'path'        => '/report/$kind/$id',
+		'page'        => 'jetpack-premium-analytics',
+		'has_route'   => true,
+		'has_content' => true,
+	),
+	array(
+		'name'        => 'upgrade',
+		'path'        => '/upgrade',
+		'page'        => 'jetpack-premium-analytics',
+		'has_route'   => true,
+		'has_content' => true,
+	),
+	array(
 		'name'        => 'video-detail',
 		'path'        => '/video/$videoId',
 		'page'        => 'jetpack-premium-analytics',
 		'has_route'   => true,
-		'has_content' => true,
+		'has_content' => false,
 	)
 );

@@ -8,6 +8,7 @@
 namespace Automattic\Jetpack\My_Jetpack;
 
 use Automattic\Jetpack\Connection\Manager as Connection_Manager;
+use Automattic\Jetpack\Protect_Status\Status as Protect_Status;
 use Jetpack_Options;
 use WP_Error;
 use WP_REST_Request;
@@ -96,6 +97,15 @@ class Red_Bubble_Notifications {
 			} elseif ( ! $product_class::is_plugin_active() ) {
 				// Plugin is installed, but not activated.
 				$plugin_requirements[ $purchase->product_slug ]['needs_activated_only'][] = $product_class::$slug;
+			}
+			// Within a bundle the missing plugin is a recommendation, so it leaves the menu count alone.
+			// Match by substring, as get_paid_plan_purchase_for_product() does, so prefixed slugs still count as standalone.
+			$is_standalone = array_filter(
+				$product_class::get_paid_plan_product_slugs(),
+				fn( $plan ) => false !== strpos( $purchase->product_slug, $plan )
+			);
+			if ( isset( $plugin_requirements[ $purchase->product_slug ] ) && ! $is_standalone ) {
+				$plugin_requirements[ $purchase->product_slug ]['is_silent'] = true;
 			}
 		}
 
@@ -234,6 +244,9 @@ class Red_Bubble_Notifications {
 		if ( is_multisite() ) {
 			return $red_bubble_slugs;
 		}
+		if ( method_exists( Protect_Status::class, 'should_notify_threats' ) && ! Protect_Status::should_notify_threats() ) {
+			return $red_bubble_slugs;
+		}
 		// Make sure the Notice hasn't been dismissed.
 		if ( ! empty( $_COOKIE['protect_threats_detected_dismissed'] ) ) {
 			return $red_bubble_slugs;
@@ -272,7 +285,8 @@ class Red_Bubble_Notifications {
 				continue;
 			}
 
-			if ( $product::has_paid_plan_for_product() ) {
+			// See Protect::get_status() for why a lapsed plan needs the expiry check.
+			if ( $product::has_paid_plan_for_product() || $product::is_paid_plan_expired() ) {
 				$purchase = $product::get_paid_plan_purchase_for_product();
 				if ( $purchase ) {
 					// Check if this product is covered by an active bundle plan
@@ -412,8 +426,10 @@ class Red_Bubble_Notifications {
 		// go find the alerts
 		$red_bubble_alerts = apply_filters( 'my_jetpack_red_bubble_notification_slugs', $red_bubble_alerts );
 
-		// cache the alerts for one hour
-		set_transient( self::MY_JETPACK_RED_BUBBLE_TRANSIENT_KEY, $red_bubble_alerts, 3600 );
+		// The cache feeds every admin's menu badge, so only an admin's alerts may replace it.
+		if ( current_user_can( 'manage_options' ) ) {
+			set_transient( self::MY_JETPACK_RED_BUBBLE_TRANSIENT_KEY, $red_bubble_alerts, 3600 );
+		}
 
 		return $red_bubble_alerts;
 	}

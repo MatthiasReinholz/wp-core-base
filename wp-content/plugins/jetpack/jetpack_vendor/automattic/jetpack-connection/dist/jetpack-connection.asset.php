@@ -1,1 +1,18 @@
-<?php return array('dependencies' => array('jetpack-script-data', 'react', 'react-jsx-runtime', 'wp-a11y', 'wp-components', 'wp-data', 'wp-date', 'wp-element', 'wp-i18n', 'wp-polyfill', 'wp-primitives', 'wp-url'), 'version' => 'baca27cc3186a872bd7c');
+<?php return array(
+	'dependencies' => array(
+		'jetpack-script-data',
+		'react',
+		'react-jsx-runtime',
+		'wp-a11y',
+		'wp-components',
+		'wp-compose',
+		'wp-data',
+		'wp-date',
+		'wp-element',
+		'wp-html-entities',
+		'wp-i18n',
+		'wp-primitives',
+		'wp-url'
+	),
+	'version' => 'a2d126084d95ab4e2a9b'
+);

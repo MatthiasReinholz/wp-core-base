@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('react-jsx-runtime', 'wp-element', 'wp-primitives'), 'module_dependencies' => array(array('id' => '@jetpack-premium-analytics/widgets-toolkit', 'import' => 'static')), 'version' => '1bc8389268d5e65a4c87');
+<?php return array('dependencies' => array(), 'version' => '4146d7e324556755d0d6');

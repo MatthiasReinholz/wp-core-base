@@ -1,1 +1,8 @@
-<?php return array('dependencies' => array('jetpack-script-data', 'wp-api-fetch', 'wp-data', 'wp-polyfill'), 'version' => '72df91768c6a52e5bc3b');
+<?php return array(
+	'dependencies' => array(
+		'jetpack-script-data',
+		'wp-api-fetch',
+		'wp-data'
+	),
+	'version' => 'ddf133bad9ed5a8584ec'
+);

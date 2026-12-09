@@ -6,11 +6,13 @@
 // translation files resolve. Never loaded at runtime: the generated PHP
 // loaders are pinned to the .min.js sibling.
 
-/* translators: %s is an archive category label, e.g. "Searches". */
 __( "View %s archive pages", "jetpack-premium-analytics-pkg" );
+__( "Published in this period", "jetpack-premium-analytics-pkg" );
 __( "Untitled", "jetpack-premium-analytics-pkg" );
 __( "We couldn't load posts and pages. Please try again in a moment.", "jetpack-premium-analytics-pkg" );
 __( "Retry", "jetpack-premium-analytics-pkg" );
+__( "Pages", "jetpack-premium-analytics-pkg" );
 __( "All archives", "jetpack-premium-analytics-pkg" );
 __( "Back to the previous archive list", "jetpack-premium-analytics-pkg" );
 __( "We couldn't load archives. Please try again in a moment.", "jetpack-premium-analytics-pkg" );
+__( "Archives", "jetpack-premium-analytics-pkg" );
