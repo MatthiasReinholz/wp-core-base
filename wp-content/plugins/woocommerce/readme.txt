@@ -4,7 +4,7 @@ Tags: online store, ecommerce, shop, shopping cart, sell online
 Requires at least: 7.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 11.2.0
+Stable tag: 11.3.1
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -170,12 +170,13 @@ WooCommerce comes with some sample data you can use to see how products look; im
 
 == Changelog ==
 
-= 11.2.1 2026-10-09 =
+= 11.3.2 2026-12-10 =
 
 **WooCommerce**
 
-* Fix - Restore how the classic checkout sends order review and coupon requests, so fields removed with checkout field filters are no longer sent as empty values. [#69649](https://github.com/woocommerce/woocommerce/pull/69649)
-* Fix - Accept legacy four-digit Argentine postcodes in the Checkout block again. [#69662](https://github.com/woocommerce/woocommerce/pull/69662)
+* Fix - Avoid a PHP 8.5 deprecation when checking whether Store API session state changed during checkout. [#71442](https://github.com/woocommerce/woocommerce/pull/71442)
+* Fix - Stop the Checkout block from intermittently showing a "Your cart changed during checkout" error when the page loads. [#71861](https://github.com/woocommerce/woocommerce/pull/71861)
+* Fix - Strengthen iAPI checks. [#72113](https://github.com/woocommerce/woocommerce/pull/72113)
 
 
 [See changelog for all versions](https://raw.githubusercontent.com/woocommerce/woocommerce/trunk/changelog.txt).
