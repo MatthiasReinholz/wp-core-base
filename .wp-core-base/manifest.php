@@ -251,8 +251,8 @@ return array (
       'source' => 'wordpress.org',
       'path' => 'wp-content/plugins/woocommerce',
       'main_file' => 'woocommerce.php',
-      'version' => '11.2.1',
-      'checksum' => 'sha256:166bf999a6ec35100b20648212a695ece9e228dd9048257c051481b6af1b1d93',
+      'version' => '11.4.1',
+      'checksum' => 'sha256:df7eac97d1b47ab1c560e76314eb03524dd496440013d21225adf20b68ac55df',
       'archive_subdir' => '',
       'extra_labels' =>
       array (
