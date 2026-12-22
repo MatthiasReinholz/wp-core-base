@@ -9,6 +9,10 @@
  * @package jetpack_newsletter
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 /**
  * Registers a style according to `wp_register_style`. Honors this request by
  * deregistering any style by the same handler before registration.
@@ -42,8 +46,8 @@ function jetpack_newsletter_override_style( $styles, $handle, $src, $deps = arra
 function jetpack_newsletter_register_package_styles( $styles ) {
 	// Load build constants
 	$build_constants = require __DIR__ . '/constants.php';
-	$default_version = ! SCRIPT_DEBUG ? $build_constants['version'] : time();
-	$suffix          = '.min';
+	$default_version = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? time() : $build_constants['version'];
+	$suffix          = defined( 'SCRIPT_DEBUG' ) && '.min';
 
 	$styles_dir  = __DIR__ . '/styles';
 	$styles_file = $styles_dir . '/registry.php';

@@ -6,6 +6,10 @@
  * @package jetpack_videopress
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 return array(
 	array(
 		'name'        => 'library',
@@ -17,6 +21,20 @@ return array(
 	array(
 		'name'        => 'overview',
 		'path'        => '/stats',
+		'page'        => 'jetpack-videopress-dashboard',
+		'has_route'   => true,
+		'has_content' => true,
+	),
+	array(
+		'name'        => 'playlist',
+		'path'        => '/playlists/$key',
+		'page'        => 'jetpack-videopress-dashboard',
+		'has_route'   => true,
+		'has_content' => true,
+	),
+	array(
+		'name'        => 'playlists',
+		'path'        => '/playlists',
 		'page'        => 'jetpack-videopress-dashboard',
 		'has_route'   => true,
 		'has_content' => true,

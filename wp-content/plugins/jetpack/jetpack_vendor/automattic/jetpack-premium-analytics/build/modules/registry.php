@@ -6,11 +6,20 @@
  * @package jpa
  */
 
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 return array(
 	array(
 		'id' => '@jetpack-premium-analytics/data',
 		'path' => 'data/index',
 		'asset' => 'data/index.min.asset.php',
+	),
+	array(
+		'id' => '@jetpack-premium-analytics/error-reporting',
+		'path' => 'error-reporting/index',
+		'asset' => 'error-reporting/index.min.asset.php',
 	),
 	array(
 		'id' => '@jetpack-premium-analytics/externals',
@@ -26,6 +35,11 @@ return array(
 		'id' => '@jetpack-premium-analytics/init',
 		'path' => 'init/index',
 		'asset' => 'init/index.min.asset.php',
+	),
+	array(
+		'id' => '@jetpack-premium-analytics/parsely-promo-card',
+		'path' => 'parsely-promo-card/index',
+		'asset' => 'parsely-promo-card/index.min.asset.php',
 	),
 	array(
 		'id' => '@jetpack-premium-analytics/sdk',

@@ -17,8 +17,8 @@ function jetpack_get_module_i18n( $key ) {
 	if ( ! isset( $modules ) ) {
 		$modules = array(
 			'account-protection' => array(
-				'name' => _x( 'Account Protection', 'Module Name', 'jetpack' ),
-				'description' => _x( 'Shield your login page with rate‑limiting and secure authentication safeguards.', 'Module Description', 'jetpack' ),
+				'name' => _x( 'Account protection', 'Module Name', 'jetpack' ),
+				'description' => _x( 'Detect compromised passwords at login and flag weak ones when users set a new password.', 'Module Description', 'jetpack' ),
 			),
 
 			'activity-log' => array(
@@ -116,8 +116,13 @@ function jetpack_get_module_i18n( $key ) {
 				'description' => _x( 'Write and format posts using clean, readable Markdown syntax.', 'Module Description', 'jetpack' ),
 			),
 
+			'monetize' => array(
+				'name' => _x( 'Monetize', 'Module Name', 'jetpack' ),
+				'description' => _x( 'Manage payments, paid subscribers, and ads from one Monetize page.', 'Module Description', 'jetpack' ),
+			),
+
 			'monitor' => array(
-				'name' => _x( 'Downtime Monitor', 'Module Name', 'jetpack' ),
+				'name' => _x( 'Downtime monitoring', 'Module Name', 'jetpack' ),
 				'description' => _x( 'Get instant alerts if your site goes down and know when it’s back online.', 'Module Description', 'jetpack' ),
 			),
 
@@ -148,11 +153,16 @@ function jetpack_get_module_i18n( $key ) {
 
 			'post-list' => array(
 				'name' => _x( 'Post List', 'Module Name', 'jetpack' ),
-				'description' => _x( 'Display a customizable list of your latest posts anywhere on your site.', 'Module Description', 'jetpack' ),
+				'description' => _x( 'Show featured images and a copy link action in your WP Admin post and page lists.', 'Module Description', 'jetpack' ),
+			),
+
+			'protect-dashboard' => array(
+				'name' => _x( 'Protect', 'Module Name', 'jetpack' ),
+				'description' => _x( 'Security tools that keep your site safe and sound, from posts to plugins.', 'Module Description', 'jetpack' ),
 			),
 
 			'protect' => array(
-				'name' => _x( 'Brute Force Protection', 'Module Name', 'jetpack' ),
+				'name' => _x( 'Login protection', 'Module Name', 'jetpack' ),
 				'description' => _x( 'Block malicious login attempts automatically and keep hackers out.', 'Module Description', 'jetpack' ),
 			),
 
@@ -169,6 +179,11 @@ function jetpack_get_module_i18n( $key ) {
 			'search' => array(
 				'name' => _x( 'Search', 'Module Name', 'jetpack' ),
 				'description' => _x( 'Instantly deliver the most relevant results to your visitors.', 'Module Description', 'jetpack' ),
+			),
+
+			'seo-dashboard' => array(
+				'name' => _x( 'SEO', 'Module Name', 'jetpack' ),
+				'description' => _x( 'Manage how your site appears in search engines, social previews, and AI tools from one page.', 'Module Description', 'jetpack' ),
 			),
 
 			'seo-tools' => array(
@@ -197,7 +212,7 @@ function jetpack_get_module_i18n( $key ) {
 			),
 
 			'sso' => array(
-				'name' => _x( 'Secure Sign On', 'Module Name', 'jetpack' ),
+				'name' => _x( 'WordPress.com login', 'Module Name', 'jetpack' ),
 				'description' => _x( 'Let users log in with their WordPress.com account for quick, secure access.', 'Module Description', 'jetpack' ),
 			),
 
@@ -282,9 +297,9 @@ function jetpack_get_module_i18n_tag( $key ) {
 			// - modules/woocommerce-analytics.php
 			'Other' => _x( 'Other', 'Module Tag', 'jetpack' ),
 
-			// Modules with `Account Protection` tag:
+			// Modules with `Account protection` tag:
 			// - modules/account-protection.php
-			'Account Protection' => _x( 'Account Protection', 'Module Tag', 'jetpack' ),
+			'Account protection' => _x( 'Account protection', 'Module Tag', 'jetpack' ),
 
 			// Modules with `Recommended` tag:
 			// - modules/activity-log.php
@@ -292,6 +307,7 @@ function jetpack_get_module_i18n_tag( $key ) {
 			// - modules/monitor.php
 			// - modules/photon-cdn.php
 			// - modules/photon.php
+			// - modules/protect-dashboard.php
 			// - modules/protect.php
 			// - modules/publicize.php
 			// - modules/related-posts.php
@@ -316,6 +332,8 @@ function jetpack_get_module_i18n_tag( $key ) {
 			// Modules with `Traffic` tag:
 			// - modules/blaze.php
 			// - modules/canonical-urls.php
+			// - modules/monetize.php
+			// - modules/seo-dashboard.php
 			// - modules/sitemaps.php
 			// - modules/wordads.php
 			'Traffic' => _x( 'Traffic', 'Module Tag', 'jetpack' ),
@@ -405,8 +423,8 @@ function jetpack_get_module_info( $key ) {
 	static $module_info = array (
 	  'account-protection' => 
 	  array (
-	    'name' => 'Account Protection',
-	    'description' => 'Shield your login page with rate‑limiting and secure authentication safeguards.',
+	    'name' => 'Account protection',
+	    'description' => 'Detect compromised passwords at login and flag weak ones when users set a new password.',
 	    'sort' => '4',
 	    'recommendation_order' => '',
 	    'introduced' => '14.5',
@@ -415,8 +433,8 @@ function jetpack_get_module_info( $key ) {
 	    'free' => '',
 	    'requires_connection' => 'Yes',
 	    'requires_user_connection' => 'No',
-	    'auto_activate' => 'Yes',
-	    'module_tags' => 'Account Protection',
+	    'auto_activate' => 'No',
+	    'module_tags' => 'Account protection',
 	    'feature' => 'Security',
 	    'additional_search_queries' => '',
 	    'plan_classes' => '',
@@ -763,9 +781,27 @@ function jetpack_get_module_info( $key ) {
 	    'additional_search_queries' => 'md, markdown',
 	    'plan_classes' => '',
 	  ),
+	  'monetize' => 
+	  array (
+	    'name' => 'Monetize',
+	    'description' => 'Manage payments, paid subscribers, and ads from one Monetize page.',
+	    'sort' => '1',
+	    'recommendation_order' => '',
+	    'introduced' => '16.5',
+	    'changed' => '',
+	    'deactivate' => '',
+	    'free' => '',
+	    'requires_connection' => 'Yes',
+	    'requires_user_connection' => '',
+	    'auto_activate' => 'Yes',
+	    'module_tags' => 'Traffic',
+	    'feature' => 'Engagement',
+	    'additional_search_queries' => 'earn, monetize, payments, donations, paid subscribers, stripe, ads',
+	    'plan_classes' => '',
+	  ),
 	  'monitor' => 
 	  array (
-	    'name' => 'Downtime Monitor',
+	    'name' => 'Downtime monitoring',
 	    'description' => 'Get instant alerts if your site goes down and know when it’s back online.',
 	    'sort' => '28',
 	    'recommendation_order' => '10',
@@ -778,7 +814,7 @@ function jetpack_get_module_info( $key ) {
 	    'auto_activate' => 'No',
 	    'module_tags' => 'Recommended',
 	    'feature' => 'Security',
-	    'additional_search_queries' => 'monitor, uptime, downtime, monitoring, maintenance, maintenance mode, offline, site is down, site down, down, repair, error',
+	    'additional_search_queries' => 'downtime monitor, monitor, uptime, downtime, monitoring, maintenance, maintenance mode, offline, site is down, site down, down, repair, error',
 	    'plan_classes' => '',
 	  ),
 	  'notes' => 
@@ -874,7 +910,7 @@ function jetpack_get_module_info( $key ) {
 	  'post-list' => 
 	  array (
 	    'name' => 'Post List',
-	    'description' => 'Display a customizable list of your latest posts anywhere on your site.',
+	    'description' => 'Show featured images and a copy link action in your WP Admin post and page lists.',
 	    'sort' => '31',
 	    'recommendation_order' => '12',
 	    'introduced' => '11.3',
@@ -889,9 +925,27 @@ function jetpack_get_module_info( $key ) {
 	    'additional_search_queries' => 'post, admin, list',
 	    'plan_classes' => '',
 	  ),
+	  'protect-dashboard' => 
+	  array (
+	    'name' => 'Protect',
+	    'description' => 'Security tools that keep your site safe and sound, from posts to plugins.',
+	    'sort' => '4',
+	    'recommendation_order' => '',
+	    'introduced' => '16.4-a.4',
+	    'changed' => '',
+	    'deactivate' => '',
+	    'free' => '',
+	    'requires_connection' => 'Yes',
+	    'requires_user_connection' => '',
+	    'auto_activate' => 'Yes',
+	    'module_tags' => 'Recommended',
+	    'feature' => 'Security',
+	    'additional_search_queries' => 'protect dashboard, security, scan, firewall',
+	    'plan_classes' => '',
+	  ),
 	  'protect' => 
 	  array (
-	    'name' => 'Brute Force Protection',
+	    'name' => 'Login protection',
 	    'description' => 'Block malicious login attempts automatically and keep hackers out.',
 	    'sort' => '1',
 	    'recommendation_order' => '4',
@@ -904,7 +958,7 @@ function jetpack_get_module_info( $key ) {
 	    'auto_activate' => 'Yes',
 	    'module_tags' => 'Recommended',
 	    'feature' => 'Security',
-	    'additional_search_queries' => 'security, jetpack protect, secure, protection, botnet, brute force, protect, login, bot, password, passwords, strong passwords, strong password, wp-login.php,  protect admin',
+	    'additional_search_queries' => 'security, jetpack protect, secure, protection, botnet, brute force, brute force protection, protect, login, bot, password, passwords, strong passwords, strong password, wp-login.php,  protect admin',
 	    'plan_classes' => '',
 	  ),
 	  'publicize' => 
@@ -961,6 +1015,24 @@ function jetpack_get_module_info( $key ) {
 	    'additional_search_queries' => 'search, elastic, elastic search, elasticsearch, fast search, search results, search performance, google search',
 	    'plan_classes' => 'business, complete',
 	  ),
+	  'seo-dashboard' => 
+	  array (
+	    'name' => 'SEO',
+	    'description' => 'Manage how your site appears in search engines, social previews, and AI tools from one page.',
+	    'sort' => '35',
+	    'recommendation_order' => '',
+	    'introduced' => '16.5-a.6',
+	    'changed' => '',
+	    'deactivate' => '',
+	    'free' => '',
+	    'requires_connection' => 'No',
+	    'requires_user_connection' => 'No',
+	    'auto_activate' => 'Yes',
+	    'module_tags' => 'Traffic',
+	    'feature' => 'Traffic',
+	    'additional_search_queries' => 'seo, search engine optimization, sitemap, site verification, canonical urls, seo dashboard',
+	    'plan_classes' => '',
+	  ),
 	  'seo-tools' => 
 	  array (
 	    'name' => 'SEO Tools',
@@ -973,7 +1045,7 @@ function jetpack_get_module_info( $key ) {
 	    'free' => '',
 	    'requires_connection' => 'No',
 	    'requires_user_connection' => 'No',
-	    'auto_activate' => 'No',
+	    'auto_activate' => 'Yes',
 	    'module_tags' => 'Social, Appearance',
 	    'feature' => 'Traffic',
 	    'additional_search_queries' => 'search engine optimization, social preview, meta description, custom title format, seo, sitemap, open graph, search engine, title tag',
@@ -1053,7 +1125,7 @@ function jetpack_get_module_info( $key ) {
 	  ),
 	  'sso' => 
 	  array (
-	    'name' => 'Secure Sign On',
+	    'name' => 'WordPress.com login',
 	    'description' => 'Let users log in with their WordPress.com account for quick, secure access.',
 	    'sort' => '30',
 	    'recommendation_order' => '5',
@@ -1066,7 +1138,7 @@ function jetpack_get_module_info( $key ) {
 	    'auto_activate' => 'No',
 	    'module_tags' => 'Developers',
 	    'feature' => 'Security',
-	    'additional_search_queries' => 'sso, single sign on, login, log in, 2fa, two-factor',
+	    'additional_search_queries' => 'secure sign on, secure sign-on, sso, single sign on, login, log in, 2fa, two-factor',
 	    'plan_classes' => '',
 	  ),
 	  'stats' => 
