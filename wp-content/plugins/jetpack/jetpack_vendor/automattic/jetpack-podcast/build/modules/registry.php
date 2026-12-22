@@ -6,6 +6,14 @@
  * @package jetpack_podcast
  */
 
-return array(
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
 
+return array(
+	array(
+		'id' => '@jetpack-podcast/init',
+		'path' => 'init/index',
+		'asset' => 'init/index.min.asset.php',
+	),
 );

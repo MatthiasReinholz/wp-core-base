@@ -1,1 +1,7 @@
-<?php return array('dependencies' => array('@wordpress/interactivity', 'wp-polyfill'), 'version' => 'e2cf1a66e95ee262de8b', 'type' => 'module');
+<?php return array(
+	'dependencies' => array(
+		'@wordpress/interactivity'
+	),
+	'version' => 'ed4ead431da0cb3e6bda',
+	'type' => 'module'
+);

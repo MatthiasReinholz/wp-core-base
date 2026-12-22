@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('react-jsx-runtime', 'wp-element', 'wp-primitives'), 'version' => '158c6bec0e142c590be0');
+<?php return array('dependencies' => array(), 'version' => '3e754c70dcf1ef7128d4');

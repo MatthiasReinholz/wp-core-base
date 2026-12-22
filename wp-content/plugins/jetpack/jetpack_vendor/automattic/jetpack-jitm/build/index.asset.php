@@ -1,1 +1,8 @@
-<?php return array('dependencies' => array('wp-api-fetch', 'wp-dom-ready', 'wp-polyfill', 'wp-url'), 'version' => 'ed9bd316597b50451a56');
+<?php return array(
+	'dependencies' => array(
+		'wp-api-fetch',
+		'wp-dom-ready',
+		'wp-url'
+	),
+	'version' => 'f315fe0cd12e52be9e7f'
+);
