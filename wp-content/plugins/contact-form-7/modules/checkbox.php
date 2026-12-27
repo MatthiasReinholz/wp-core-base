@@ -162,6 +162,11 @@ function wpcf7_checkbox_form_tag_handler( $tag ) {
 					'name' => $free_text_name,
 					'class' => 'wpcf7-free-text',
 					'tabindex' => $tabindex,
+					'aria-label' => sprintf(
+						/* translators: %s: label of the list option the free text field belongs to */
+						__( 'Free text for the "%s" option', 'contact-form-7' ),
+						$label
+					),
 				);
 
 				if ( wpcf7_is_posted() ) {
@@ -206,7 +211,7 @@ function wpcf7_swv_add_checkbox_rules( $schema, $contact_form ) {
 
 	foreach ( $tags as $tag ) {
 		if ( $tag->is_required() or 'radio' === $tag->type ) {
-			$schema->add_rule(
+			$schema->addRule(
 				wpcf7_swv_create_rule( 'required', array(
 					'field' => $tag->name,
 					'error' => wpcf7_get_message( 'invalid_required' ),
@@ -215,7 +220,7 @@ function wpcf7_swv_add_checkbox_rules( $schema, $contact_form ) {
 		}
 
 		if ( 'radio' === $tag->type or $tag->has_option( 'exclusive' ) ) {
-			$schema->add_rule(
+			$schema->addRule(
 				wpcf7_swv_create_rule( 'maxitems', array(
 					'field' => $tag->name,
 					'threshold' => 1,
@@ -296,7 +301,7 @@ function wpcf7_swv_add_checkbox_enum_rules( $schema, $contact_form ) {
 			}
 		);
 
-		$schema->add_rule(
+		$schema->addRule(
 			wpcf7_swv_create_rule( 'enum', array(
 				'field' => $field,
 				'accept' => array_values( $field_values ),
