@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 return array (
-  'manifest_checksum' => 'sha256:d659caf6d595f53d67dc2d154d8e5d38dd2a4e5311890b031ddc7901340d9c7a',
+  'manifest_checksum' => 'sha256:e7956bad700edd8420892f7b03f648ffcca206f0bbde9112a231432f0ccb935b',
   'plugins' =>
   array (
     'akismet/akismet.php' =>
