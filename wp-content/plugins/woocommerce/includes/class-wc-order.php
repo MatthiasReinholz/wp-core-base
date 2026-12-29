@@ -141,6 +141,13 @@ class WC_Order extends WC_Abstract_Order {
 		}
 
 		try {
+			/**
+			 * Fires before the payment of an order is completed.
+			 *
+			 * @param int    $order_id       Order ID.
+			 * @param string $transaction_id Transaction ID passed to payment_complete().
+			 * @since 2.1.0
+			 */
 			do_action( 'woocommerce_pre_payment_complete', $this->get_id(), $transaction_id );
 
 			if ( WC()->session ) {
@@ -183,8 +190,23 @@ class WC_Order extends WC_Abstract_Order {
 				$this->add_order_note( $payment_complete_note, false, false, array( 'note_group' => OrderNoteGroup::PAYMENT ) );
 				$this->save();
 
+				/**
+				 * Fires after the payment of an order is completed and the order is saved.
+				 *
+				 * @param int    $order_id       Order ID.
+				 * @param string $transaction_id Transaction ID of the order.
+				 * @since 1.2.2
+				 * @since 6.8.0 Passes $transaction_id.
+				 */
 				do_action( 'woocommerce_payment_complete', $this->get_id(), $transaction_id );
 			} else {
+				/**
+				 * Fires when payment completes for an order whose status payment cannot complete.
+				 *
+				 * @param int    $order_id       Order ID.
+				 * @param string $transaction_id Transaction ID passed to payment_complete().
+				 * @since 2.1.0
+				 */
 				do_action( 'woocommerce_payment_complete_order_status_' . $this->get_status(), $this->get_id(), $transaction_id );
 			}
 		} catch ( Exception $e ) {
@@ -328,6 +350,13 @@ class WC_Order extends WC_Abstract_Order {
 			);
 
 			if ( $manual_update ) {
+				/**
+				 * Fires for a manual status change of an order, before the change is written.
+				 *
+				 * @since 3.0.0
+				 * @param int    $order_id Order ID.
+				 * @param string $status   New status, without the wc- prefix.
+				 */
 				do_action( 'woocommerce_order_edit_status', $this->get_id(), $result['to'] );
 			}
 
@@ -397,7 +426,7 @@ class WC_Order extends WC_Abstract_Order {
 	 * @param string $new_status    Status to change the order to. No internal wc- prefix is required.
 	 * @param string $note          Optional note to add.
 	 * @param bool   $manual        Is this a manual order status change?.
-	 * @return bool
+	 * @return bool Whether the order was saved with the new status.
 	 */
 	public function update_status( $new_status, $note = '', $manual = false ) {
 		if ( ! $this->get_id() ) { // Order must exist.
@@ -422,7 +451,9 @@ class WC_Order extends WC_Abstract_Order {
 			$this->add_order_note( __( 'Update status event failed.', 'woocommerce' ) . ' ' . $e->getMessage(), false, false, array( 'note_group' => OrderNoteGroup::ERROR ) );
 			return false;
 		}
-		return true;
+
+		// save() swallows its own exceptions, so check whether it could persist the order.
+		return null === $this->get_last_save_error();
 	}
 
 	/**
@@ -1511,7 +1542,7 @@ class WC_Order extends WC_Abstract_Order {
 	/**
 	 * Set the payment method.
 	 *
-	 * @param string $payment_method Supports WC_Payment_Gateway for bw compatibility with < 3.0.
+	 * @param string|WC_Payment_Gateway $payment_method Gateway id, or a gateway object (also sets the title).
 	 * @throws WC_Data_Exception Throws exception when invalid data is found.
 	 * @return void
 	 */
@@ -2071,11 +2102,11 @@ class WC_Order extends WC_Abstract_Order {
 	/**
 	 * Adds a note (comment) to the order. Order must exist.
 	 *
-	 * @param  string $note              Note to add.
-	 * @param  int    $is_customer_note  Is this a note for the customer?.
-	 * @param  bool   $added_by_user     Was the note added by a user?.
-	 * @param  array  $meta_data         Optional meta data to add to the note. Key value pairs.
-	 * @return int                       Comment ID.
+	 * @param  string   $note              Note to add.
+	 * @param  int|bool $is_customer_note  Is this a note for the customer?.
+	 * @param  bool     $added_by_user     Was the note added by a user?.
+	 * @param  array    $meta_data         Optional meta data to add to the note. Key value pairs.
+	 * @return int                         Comment ID.
 	 */
 	public function add_order_note( $note, $is_customer_note = 0, $added_by_user = false, $meta_data = array() ) {
 		if ( ! $this->get_id() ) {
