@@ -165,8 +165,6 @@ class Plugin extends Module {
 		$options = Settings::get();
 
 		if ( count( $options['permalinks'] ) > 0 ) {
-			include_once dirname( __DIR__ ) . '/wordpress/class-permalinks.php';
-
 			$permalinks = new Permalinks( $options['permalinks'] );
 			$permalinks->migrate( $query );
 		}
@@ -540,8 +538,9 @@ class Plugin extends Module {
 		$this->redirect_url = $url;
 		$this->redirect_code = $status;
 
-		$this->iis_fix( $url );
-		$this->cgi_fix( $url, $status );
+		// These send their own headers before WordPress has sanitized the URL
+		$this->iis_fix( wp_sanitize_redirect( $url ) );
+		$this->cgi_fix( wp_sanitize_redirect( $url ), $status );
 
 		if ( intval( $status, 10 ) === 307 ) {
 			status_header( $status );
@@ -559,14 +558,34 @@ class Plugin extends Module {
 				// No cache - just use WP function
 				nocache_headers();
 			} else {
-				// Custom cache
-				header( 'Expires: ' . gmdate( 'D, d M Y H:i:s T', time() + $options['redirect_cache'] * 60 * 60 ) );
-				header( 'Cache-Control: max-age=' . $options['redirect_cache'] * 60 * 60 );
+				foreach ( $this->get_cache_headers( intval( $status, 10 ), $options['redirect_cache'] ) as $name => $value ) {
+					header( $name . ': ' . $value );
+				}
 			}
 		}
 
 		status_header( $status );
 		return $url;
+	}
+
+	/**
+	 * Get redirect cache headers.
+	 *
+	 * @param integer $status HTTP status.
+	 * @param integer $redirect_cache The `redirect_cache` setting, in hours.
+	 * @return array<string, string> Header name to value.
+	 */
+	public function get_cache_headers( $status, $redirect_cache ) {
+		if ( $status !== 301 || $redirect_cache <= 0 ) {
+			return [];
+		}
+
+		$seconds = $redirect_cache * 60 * 60;
+
+		return [
+			'Expires' => gmdate( 'D, d M Y H:i:s T', time() + $seconds ),
+			'Cache-Control' => 'private, max-age=' . $seconds,
+		];
 	}
 
 	/**

@@ -3,11 +3,11 @@
 Plugin Name: Redirection
 Plugin URI: https://redirection.me/
 Description: Manage all your 301 redirects and monitor 404 errors
-Version: 5.10.1
+Version: 5.11.0
 Author: John Godley
 Text Domain: redirection
 Requires PHP: 7.4
-Requires at least: 6.7
+Requires at least: 6.8
 ============================================================================================================
 For full license details see license.txt
 ============================================================================================================
@@ -15,8 +15,8 @@ For full license details see license.txt
 
 define( 'REDIRECTION_DB_VERSION', '4.2' );     // DB schema version. Only change if DB needs changing
 define( 'REDIRECTION_FILE', __FILE__ );
-define( 'REDIRECTION_VERSION', '5.10.1' );
-define( 'REDIRECTION_MIN_WP', '6.6' );
+define( 'REDIRECTION_VERSION', '5.11.0' );
+define( 'REDIRECTION_MIN_WP', '6.8' );
 
 if ( ! defined( 'REDIRECTION_FLYING_SOLO' ) ) {
 	define( 'REDIRECTION_FLYING_SOLO', apply_filters( 'redirection_flying_solo', true ) );
@@ -97,14 +97,15 @@ function redirection_autoload( $requested_class ) {
 spl_autoload_register( 'redirection_autoload' );
 
 /**
- * Set REDIRECTION_REFACTOR to true to enable the refactor mode, using autoloading for all classes.
- * This is implemented as a dual-mode plugin to allow for a smooth(er) transition to the new codebase.
+ * Refactor mode - using autoloading for all classes under includes/ - is now the only supported
+ * runtime mode. The REDIRECTION_REFACTOR constant is no longer read. The pre-refactor files
+ * (models/, redirection-admin.php, redirection-front.php, redirection-cli.php,
+ * redirection-settings.php) are left in place for reference but are no longer reachable.
  *
  * @return bool
  */
 function red_is_refactor_enabled() {
-	// @phpstan-ignore booleanAnd.rightAlwaysTrue
-	return defined( 'REDIRECTION_REFACTOR' ) && REDIRECTION_REFACTOR;
+	return true;
 }
 
 if ( red_is_refactor_enabled() ) {
@@ -129,7 +130,7 @@ if ( red_is_refactor_enabled() ) {
  * Clear PHP opcache when plugin is updated. This is to help with mid-update errors.
  *
  * @param object $upgrader The upgrader object.
- * @param array{action: string, type: string, plugins?: string[]} $options The upgrade options.
+ * @param array{action: string, type: string, plugin?: string, plugins?: string[]} $options The upgrade options.
  * @return void
  */
 function redirection_clear_opcache_on_upgrade( $upgrader, $options ) {
@@ -138,7 +139,11 @@ function redirection_clear_opcache_on_upgrade( $upgrader, $options ) {
 	}
 
 	$plugin_basename = plugin_basename( REDIRECTION_FILE );
-	$plugins = $options['plugins'] ?? [];
+	$plugins = isset( $options['plugins'] ) && is_array( $options['plugins'] ) ? $options['plugins'] : [];
+
+	if ( isset( $options['plugin'] ) && is_string( $options['plugin'] ) ) {
+		$plugins[] = $options['plugin'];
+	}
 
 	if ( ! in_array( $plugin_basename, $plugins, true ) ) {
 		return;
@@ -169,10 +174,15 @@ function red_is_wpcli() {
  * Used to skip front-end redirect enforcement that would otherwise call die()
  * and silently terminate the CLI process.
  *
+ * WordPress Playground also reports the `cli` SAPI for web requests, so those
+ * are not treated as CLI.
+ *
  * @return bool
  */
 function red_is_cli() {
-	return PHP_SAPI === 'cli';
+	$is_web_wasm = isset( $_SERVER['SERVER_SOFTWARE'], $_SERVER['REQUEST_METHOD'] ) && $_SERVER['SERVER_SOFTWARE'] === 'PHP.wasm';
+
+	return PHP_SAPI === 'cli' && ! $is_web_wasm;
 }
 
 /**
@@ -244,4 +254,9 @@ if ( ! red_is_refactor_enabled() && red_is_wpcli() ) {
 }
 
 add_action( 'rest_api_init', 'red_start_rest' );
+// These only run on WordPress 6.9+, and only when something uses abilities
+add_action( 'wp_abilities_api_categories_init', [ Redirection\Ability\Registry::class, 'register_category' ] );
+add_action( 'wp_abilities_api_init', [ Redirection\Ability\Registry::class, 'register' ] );
+// Cron requests don't load the admin side, so this is registered for every request
+add_action( Redirection\Cache\Invalidator::HOOK, [ Redirection\Cache\Invalidator::class, 'run' ] );
 add_action( 'init', 'redirection_locale' );

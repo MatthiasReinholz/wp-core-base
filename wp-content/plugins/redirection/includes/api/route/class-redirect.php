@@ -3,6 +3,8 @@
 namespace Redirection\Api\Route;
 
 use Redirection\Api\Filtered;
+use Redirection\Cache\Report;
+use Redirection\Redirect\Redirect as RedirectItem;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Server;
@@ -73,6 +75,27 @@ class Redirect extends Filtered {
 							'description' => 'Text to match',
 							'type' => 'string',
 							'required' => true,
+						],
+					],
+				],
+			]
+		);
+
+		// GET /redirect/match - Get redirects that match a URL
+		register_rest_route(
+			$api_namespace,
+			'/redirect/match',
+			[
+				[
+					'methods' => WP_REST_Server::READABLE,
+					'callback' => [ $this, 'route_match_url' ],
+					'permission_callback' => [ $this, 'permission_callback_manage' ],
+					'args' => [
+						'url' => [
+							'description' => 'URL to match. Either a full URL or a path, with any query parameters',
+							'type' => 'string',
+							'required' => true,
+							'minLength' => 1,
 						],
 					],
 				],
@@ -155,10 +178,26 @@ class Redirect extends Filtered {
 	}
 
 	/**
+	 * Schedule a purge for this request's changes, and add what was scheduled to the response.
+	 *
+	 * @param WP_REST_Request<array<string, mixed>> $request The request.
+	 * @param array<string, mixed> $response Response data.
+	 * @return array<string, mixed>
+	 */
+	private function with_cache_report( WP_REST_Request $request, array $response ): array {
+		$report = Report::dispatch();
+
+		// The report describes the site and other redirects, so only managers see it
+		$response['cache'] = $this->permission_callback_manage( $request ) ? $report : null;
+
+		return $response;
+	}
+
+	/**
 	 * Create new redirect(s)
 	 *
 	 * @param WP_REST_Request<array<string, mixed>> $request The request.
-	 * @return RedirectListResponse|WP_Error
+	 * @return array<string, mixed>|WP_Error
 	 */
 	public function route_create( WP_REST_Request $request ) {
 		$params = $request->get_params();
@@ -190,17 +229,23 @@ class Redirect extends Filtered {
 		}
 
 		if ( $this->permission_callback_manage( $request ) ) {
-			return $this->route_list( $request );
+			return $this->with_cache_report( $request, $this->route_list( $request ) );
 		}
 
-		return [ 'items' => [], 'total' => 0 ];
+		return $this->with_cache_report(
+			$request,
+			[
+				'items' => [],
+				'total' => 0,
+			]
+		);
 	}
 
 	/**
 	 * Update redirect
 	 *
 	 * @param WP_REST_Request<array<string, mixed>> $request The request.
-	 * @return array{item: array<string, mixed>}|WP_Error
+	 * @return array<string, mixed>|WP_Error
 	 */
 	public function route_update( WP_REST_Request $request ) {
 		$params = $request->get_params();
@@ -213,7 +258,7 @@ class Redirect extends Filtered {
 				return $this->add_error_details( $result, __LINE__ );
 			}
 
-			return [ 'item' => $redirect->to_json() ];
+			return $this->with_cache_report( $request, [ 'item' => $redirect->to_json() ] );
 		}
 
 		return $this->add_error_details( new WP_Error( 'redirect_update_failed', 'Invalid redirect details' ), __LINE__ );
@@ -223,11 +268,12 @@ class Redirect extends Filtered {
 	 * Perform bulk action on redirects
 	 *
 	 * @param WP_REST_Request<array<string, mixed>> $request The request.
-	 * @return RedirectListResponse|WP_Error
+	 * @return array<string, mixed>|WP_Error
 	 */
 	public function route_bulk( WP_REST_Request $request ) {
 		$params = $request->get_params();
-		$action = sanitize_text_field( $request['bulk'] );
+		// Must be the same value as checked by the permission callback
+		$action = $request['bulk'];
 
 		if ( isset( $params['items'] ) && is_array( $params['items'] ) && count( $params['items'] ) > 0 ) {
 			$items = $params['items'];
@@ -261,10 +307,16 @@ class Redirect extends Filtered {
 		}
 
 		if ( $this->permission_callback_manage( $request ) ) {
-			return $this->route_list( $request );
+			return $this->with_cache_report( $request, $this->route_list( $request ) );
 		}
 
-		return [ 'items' => [], 'total' => 0 ];
+		return $this->with_cache_report(
+			$request,
+			[
+				'items' => [],
+				'total' => 0,
+			]
+		);
 	}
 
 	/**
@@ -302,5 +354,25 @@ class Redirect extends Filtered {
 		}
 
 		return $results;
+	}
+
+	/**
+	 * Get all redirects with a source that matches a URL, in the order they are checked
+	 *
+	 * @param WP_REST_Request<array<string, mixed>> $request The request.
+	 * @return RedirectListResponse
+	 */
+	public function route_match_url( WP_REST_Request $request ) {
+		$params = $request->get_params();
+		$items = [];
+
+		foreach ( RedirectItem::get_matching( $params['url'] ) as $redirect ) {
+			$items[] = $redirect->to_json();
+		}
+
+		return [
+			'items' => $items,
+			'total' => count( $items ),
+		];
 	}
 }

@@ -15,6 +15,8 @@ use Redirection\Request\Request;
 use Redirection\Core\Fixer;
 use Redirection\Core\Capabilities;
 use Redirection\Settings\Settings;
+use Redirection\Cache\Invalidator;
+use Redirection\Cache\Listener;
 use WP_Error;
 
 class Admin {
@@ -68,7 +70,8 @@ class Admin {
 			3
 		);
 		add_action( 'redirection_redirect_updated', [ $this, 'set_default_group' ], 10, 2 );
-		add_action( 'redirection_redirect_updated', [ $this, 'clear_cache' ] );
+		Listener::init();
+		SiteHealth::init();
 
 		if ( defined( 'REDIRECTION_FLYING_SOLO' ) && REDIRECTION_FLYING_SOLO ) {
 			add_filter( 'script_loader_src', [ $this, 'flying_solo' ], 10, 2 );
@@ -104,6 +107,7 @@ class Admin {
 		Database::apply_to_sites(
 			function () {
 				Flusher::clear();
+				wp_unschedule_hook( Invalidator::HOOK );
 			}
 		);
 	}
@@ -417,6 +421,9 @@ class Admin {
 			$status->stop_update();
 		}
 
+		// Delegated users only get the settings their capabilities allow, plus these non-sensitive UI defaults
+		$shared = array_flip( [ 'auto_target', 'flag_case', 'flag_query', 'flag_regex', 'flag_trailing', 'ip_logging', 'plugin_update' ] );
+
 		wp_localize_script(
 			'redirection',
 			'Redirectioni10n',
@@ -436,7 +443,7 @@ class Admin {
 				'pluginRoot' => $this->get_plugin_url(),
 				'per_page' => $this->get_per_page(),
 				'locale' => implode( '-', array_slice( explode( '-', str_replace( '_', '-', get_locale() ) ), 0, 2 ) ),
-				'settings' => $options,
+				'settings' => Settings::filter_by_capability( $options ) + array_intersect_key( $options, $shared ),
 				'preload' => $preload,
 				'versions' => implode( "\n", $versions ),
 				'version' => REDIRECTION_VERSION,
@@ -589,7 +596,7 @@ class Admin {
 	 * @return void
 	 */
 	public function admin_menu() {
-		$hook = add_management_page( 'Redirection', 'Redirection', Capabilities::get_plugin_access(), basename( REDIRECTION_FILE ), [ $this, 'admin_screen' ] );
+		$hook = add_management_page( 'Redirection', 'Redirection', Capabilities::get_plugin_access(), 'redirection.php', [ $this, 'admin_screen' ] );
 		add_action( 'load-' . $hook, [ $this, 'redirection_head' ] );
 	}
 
@@ -604,19 +611,6 @@ class Admin {
 		}
 
 		return true;
-	}
-
-	/**
-	 * Update the cache key when updating or creating a redirect
-	 *
-	 * @return void
-	 */
-	public function clear_cache() {
-		$settings = Settings::get();
-
-		if ( $settings['cache_key'] > 0 ) {
-			Settings::save( [ 'cache_key' => time() ] );
-		}
 	}
 
 	/**

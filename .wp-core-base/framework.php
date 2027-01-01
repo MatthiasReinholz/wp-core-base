@@ -44,7 +44,7 @@ return array (
       3 =>
       array (
         'name' => 'Redirection',
-        'version' => '5.10.1',
+        'version' => '5.11.0',
         'kind' => 'plugin',
       ),
     ),

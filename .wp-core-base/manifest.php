@@ -410,8 +410,8 @@ return array (
       'source' => 'wordpress.org',
       'path' => 'wp-content/plugins/redirection',
       'main_file' => 'redirection.php',
-      'version' => '5.10.1',
-      'checksum' => 'sha256:fd81a34b2ec276fbf2eb3a24036742572128cb638e5ed69caacfd8e5ccd6e750',
+      'version' => '5.11.0',
+      'checksum' => 'sha256:6faf4c5dc88a9f795fd29001f24fd460ffc32903256e3da8d2143f1294760d7f',
       'archive_subdir' => '',
       'extra_labels' =>
       array (
