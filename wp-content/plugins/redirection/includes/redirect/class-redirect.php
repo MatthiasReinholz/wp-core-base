@@ -11,6 +11,7 @@ use Redirection\Request\Request;
 use Redirection\Url\Url;
 use Redirection\Url\Matcher;
 use Redirection\Url\Query;
+use Redirection\Url\Request as UrlRequest;
 use Redirection\Url\SourceFlags;
 use Redirection\Compare\Compare;
 use Redirection\Settings\Settings;
@@ -411,14 +412,15 @@ class Redirect {
 	 * Get a list of redirects that match a URL. This is a helper function that calls the appropriate method for the current database version.
 	 *
 	 * @param string $url URL to match.
+	 * @param bool $use_cache Use the redirect cache. This may only contain the redirect that was last performed, and not everything that matches.
 	 * @return Redirect[]
 	 */
-	public static function get_for_url( $url ) {
+	public static function get_for_url( $url, $use_cache = true ) {
 		$status = new DatabaseStatus();
 
 		// deprecate
 		if ( $status->does_support( '4.0' ) ) {
-			return self::get_for_matched_url( $url );
+			return self::get_for_matched_url( $url, $use_cache );
 		}
 
 		return self::get_old_url( $url );
@@ -428,14 +430,14 @@ class Redirect {
 	 * Get a redirect that matches a URL
 	 *
 	 * @param string $url URL to match.
+	 * @param bool $use_cache Use the redirect cache. This may only contain the redirect that was last performed, and not everything that matches.
 	 * @return Redirect[]
 	 */
-	public static function get_for_matched_url( $url ) {
+	public static function get_for_matched_url( $url, $use_cache = true ) {
 		global $wpdb;
 
 		// Anything in the cache?
-		$cache = Cache::init();
-		$rows = $cache->get( $url );
+		$rows = $use_cache ? Cache::init()->get( $url ) : false;
 
 		$url = new Matcher( $url );
 		$url_without = $url->get_url();
@@ -463,6 +465,46 @@ class Redirect {
 		}
 
 		return $items;
+	}
+
+	/**
+	 * Get all redirects with a source that matches a URL, in the order they are checked
+	 *
+	 * @param string $url Full URL or path.
+	 * @return Redirect[]
+	 */
+	public static function get_matching( $url ) {
+		$url = new UrlRequest( apply_filters( 'redirection_request_url', self::get_relative_url( $url ) ) );
+		$items = [];
+
+		// The same URLs are ignored on the front end
+		if ( $url->is_valid() && ! $url->is_protected_url() ) {
+			// The cache may only contain the redirect that was last performed, and we want everything
+			foreach ( self::get_for_url( $url->get_decoded_url(), false ) as $redirect ) {
+				if ( $redirect->is_url_match( $url->get_decoded_url() ) ) {
+					$items[] = $redirect;
+				}
+			}
+		}
+
+		return $items;
+	}
+
+	/**
+	 * Convert a URL to the path and query that would be seen in a front end request
+	 *
+	 * @param string $url Full URL, or path.
+	 * @return string
+	 */
+	private static function get_relative_url( $url ) {
+		// Trim first, as sanitizing removes everything after a newline
+		$url = Request::sanitize_url( trim( $url ) );
+
+		// Remove the domain, and then any fragment, which a browser never sends
+		$url = (string) preg_replace( '@^https?://[^/?#]*@i', '', $url );
+		$url = (string) preg_replace( '@#.*$@s', '', $url );
+
+		return substr( $url, 0, 1 ) === '/' ? $url : '/' . $url;
 	}
 
 	/**
@@ -592,7 +634,16 @@ class Redirect {
 	public static function disable_where_matches( $url ) {
 		global $wpdb;
 
+		$ids = $wpdb->get_col( $wpdb->prepare( "SELECT id FROM {$wpdb->prefix}redirection_items WHERE url=%s AND status='enabled'", $url ) );
+		if ( count( $ids ) === 0 ) {
+			return;
+		}
+
 		$wpdb->update( $wpdb->prefix . 'redirection_items', [ 'status' => 'disabled' ], [ 'url' => $url ] );
+
+		foreach ( $ids as $id ) {
+			do_action( 'redirection_redirect_disabled', intval( $id, 10 ) );
+		}
 	}
 
 	/**
@@ -682,13 +733,19 @@ class Redirect {
 
 		// Save this
 		$data = apply_filters( 'redirection_update_redirect', $data );
+
+		// Stored action data is specific to the match type, so don't carry it over to a different type
+		if ( ! isset( $data['action_data'] ) && isset( $data['match_type'] ) && strtolower( $data['match_type'] ) !== strtolower( $this->get_match_type() ) ) {
+			$data['action_data'] = '';
+		}
 		if ( isset( $data['match_data'] ) && is_array( $data['match_data'] ) && count( $data['match_data'] ) > 0 ) {
 			$data['match_data'] = wp_json_encode( $data['match_data'], JSON_UNESCAPED_SLASHES );
 		}
 
+		$previous = clone $this;
 		$result = $wpdb->update( $wpdb->prefix . 'redirection_items', $data, [ 'id' => $this->id ] );
 		if ( $result !== false ) {
-			do_action( 'redirection_redirect_updated', $this->id, self::get_by_id( $this->id ) );
+			do_action( 'redirection_redirect_updated', $this->id, self::get_by_id( $this->id ), $previous );
 			$this->load_from_data( $data );
 
 			Module::flush( $this->group_id );
@@ -701,6 +758,22 @@ class Redirect {
 		}
 
 		return new WP_Error( 'redirect_create_failed', 'Unable to update redirect' );
+	}
+
+	/**
+	 * Does the source of this redirect match the URL? This has no side effects, and doesn't check any other condition, such as login status or IP.
+	 *
+	 * @param string $requested_url The URL being requested (decoded).
+	 * @return boolean
+	 */
+	public function is_url_match( $requested_url ) {
+		if ( ! $this->is_enabled() || $this->match === null || $this->source_flags === null || $this->action === null ) {
+			return false;
+		}
+
+		$url = new Url( $this->url );
+
+		return $url->is_match( $requested_url, $this->source_flags );
 	}
 
 	/**
@@ -740,7 +813,7 @@ class Redirect {
 			}
 
 			// Allow plugins a look
-			$target_url = apply_filters( 'redirection_url_target', $target_url, $url->get_url() );
+			$target_url = apply_filters( 'redirection_url_target', $target_url, $url->get_url(), $this->match );
 
 			// Do we have still have a target?
 			if ( ! $target_url ) {
@@ -1043,7 +1116,13 @@ class Redirect {
 
 		// where is known
 		// phpcs:ignore
-		return $wpdb->query( "DELETE FROM {$wpdb->prefix}redirection_items $where" );
+		$result = $wpdb->query( "DELETE FROM {$wpdb->prefix}redirection_items $where" );
+
+		if ( $result ) {
+			do_action( 'redirection_redirects_bulk_updated' );
+		}
+
+		return $result;
 	}
 
 	/**
@@ -1080,7 +1159,13 @@ class Redirect {
 
 		// where is known
 		// phpcs:ignore
-		return $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->prefix}redirection_items SET status=%s $where", $status === 'enable' ? 'enabled' : 'disabled' ) );
+		$result = $wpdb->query( $wpdb->prepare( "UPDATE {$wpdb->prefix}redirection_items SET status=%s $where", $status === 'enable' ? 'enabled' : 'disabled' ) );
+
+		if ( $result ) {
+			do_action( 'redirection_redirects_bulk_updated' );
+		}
+
+		return $result;
 	}
 
 	/**

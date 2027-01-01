@@ -149,7 +149,7 @@ The current repository source includes the following baseline. Previously publis
 - WooCommerce `11.2.1`
 - Jetpack `16.3.1`
 - Contact Form 7 `6.2.4.1`
-- Redirection `5.10.1`
+- Redirection `5.11.0`
 - Twenty Twenty-Three `1.6`
 - Twenty Twenty-Four `1.4`
 - Twenty Twenty-Five `1.4`
